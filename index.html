@@ -85,7 +85,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 let sb,db,uid=null,tab="home",S={cfg:DEF,players:{},draws:{},hints:{}},shown=[],peek=false,rst=false,sent="",msg="",spinning=false,fresh=false,ready=false,err="";
-const myName=()=>S.cfg.names.find(n=>S.players[n]&&S.players[n].uid===uid)||null;
+const myName=()=>S.cfg.names.find(n=>S.players[n]&&(S.players[n].uid===uid||(S.players[n].uids||[]).includes(uid)))||null;
 const isOwner=()=>myName()===OWNER;
 const myTarget=()=>{const m=myName();return m?S.draws[m]||null:null};
 const pick=()=>{shown=shuffle(GIFTS.filter(g=>g[1]<=S.cfg.budget)).slice(0,4)};
