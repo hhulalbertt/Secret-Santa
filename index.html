@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Secret Santa de Crăciun</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1b17;--mute:#6b5a52;--red:#b3202b;--red2:#7a0f17;--gold:#e8bb50;--gr:#1d6b45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(ellipse at 50% -10%,#2b7a50 0,#0f3a24 45%,#061a10 100%) fixed;color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top,0) 14px calc(90px + env(safe-area-inset-bottom,0));overflow-x:hidden}
+#snow,#conf{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:1}#conf{z-index:60}
+.f{position:absolute;top:-16px;background:#fff;border-radius:50%;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh)}}
+.wrap{position:relative;z-index:5;max-width:640px;margin:0 auto}
+header{text-align:center;color:#fff6dc;padding:16px 0 10px}
+h1,h2,h3{font-family:'Mountains of Christmas',Georgia,cursive}
+h1{font-size:clamp(2rem,8vw,3rem);text-shadow:0 3px 16px rgba(0,0,0,.6)}
+.tree{width:90px;height:100px;margin:0 auto 2px;position:relative;transform-origin:bottom;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(1.5deg)}}
+.tree i{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(#35b274,#145c38);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tree .a{top:14px;width:36px;height:30px}.tree .b{top:33px;width:56px;height:36px}.tree .c{top:54px;width:78px;height:38px}
+.tree .t{bottom:0;width:13px;height:8px;background:#6e421e;clip-path:none}
+.tree b{position:absolute;width:7px;height:7px;border-radius:50%;animation:tw 1.4s infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1;box-shadow:0 0 10px currentColor}}
+.cd{display:inline-flex;gap:6px;align-items:center;margin-top:6px;background:rgba(0,0,0,.35);border:1px solid var(--gold);color:#ffe08a;padding:4px 14px;border-radius:99px;font-weight:800;font-size:14px}
+.ic{width:20px;height:20px;flex:none;vertical-align:-4px}.ic.pu{animation:pulse 1.5s ease-in-out infinite}.ic.sw{animation:swing 2s ease-in-out infinite alternate;transform-origin:top}
+@keyframes pulse{50%{transform:scale(1.18)}}@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.card{position:relative;background:#fdf8ee;border-radius:20px;padding:20px 18px 18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 2px var(--gold);overflow:hidden;animation:up .4s both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(135deg,var(--red) 0 10px,#fff 10px 20px)}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bd{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--red),var(--red2));color:#fff6dc;flex:none}
+.hd.g .bd{background:linear-gradient(145deg,#2a8a5a,#124a2e)}.hd h2{color:var(--red);font-size:1.5rem}.hd.g h2{color:var(--gr)}
+h3{color:var(--gr);margin:12px 0 4px}
+p.m,.m{color:var(--mute);font-size:14px;margin-bottom:8px}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:12px;border:1.5px solid var(--gold);padding:12px 16px;background:linear-gradient(180deg,var(--red),var(--red2));color:#fff8e7;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{background:#bdb7ab;color:#666;border-color:#999;cursor:not-allowed}
+button.g{background:linear-gradient(180deg,#26825a,#124a2e)}button.s{background:#fff;color:var(--ink);border-color:#cdbb92;padding:8px 12px;font-size:13px}button.w{width:100%}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:8px}
+.chip{background:#fff;border:1.5px solid #e3d5b8;border-radius:14px;padding:10px;text-align:center;font-weight:800}
+.chip small{display:flex;gap:4px;justify-content:center;align-items:center;font-weight:700;font-size:12px;margin-top:4px;color:#9a3a40}
+.chip.on{border-color:#2b8a57;background:#f1fbf5}.chip.on small{color:#1d6b45}
+.bar{height:9px;background:#eadfc6;border-radius:9px;overflow:hidden;margin:10px 0}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,#2b8a57,#58e08e);transition:width .6s}.bar.o b{background:linear-gradient(90deg,#d6333f,#ff7a80)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+textarea,input{width:100%;padding:11px;border:2px solid #d3b66d;border-radius:12px;font:inherit;background:#fff;color:var(--ink);margin:6px 0}textarea{min-height:80px;resize:vertical}
+.big{min-height:170px;border-radius:18px;border:2.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;color:#fff8e7;background:linear-gradient(145deg,#1d6b45,#0f301f);animation:pop .6s}
+@keyframes pop{0%{transform:rotateY(90deg) scale(.8)}}
+.tg{font-family:'Mountains of Christmas',cursive;font-size:2.8rem;color:#ffe08a;line-height:1.1}
+.wish,.hint{background:#fff;border:1.5px dashed #d3b66d;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:14px;white-space:pre-wrap}
+.td{width:100%;justify-content:flex-start;background:#fff;color:var(--ink);border-color:#e3d5b8;margin-bottom:6px}.td .ck{width:22px;height:22px;border-radius:7px;border:2px solid #cdbb92;display:grid;place-items:center;color:transparent}
+.td.d{background:#f1fbf5;border-color:#2b8a57}.td.d .ck{background:#2b8a57;border-color:#2b8a57;color:#fff}.td.d span{text-decoration:line-through;opacity:.7}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gift{background:#fff;border:1.5px solid #e3d5b8;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:13px}.gift a{color:var(--red);font-weight:800;text-decoration:none}
+.lock{text-align:center;padding:10px 0;color:var(--mute)}.lock .ic{width:46px;height:46px;color:#b3202b;margin-bottom:6px}
+.note{background:#fff3cd;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0));background:rgba(6,26,16,.92);border-top:1px solid var(--gold);backdrop-filter:blur(8px)}
+nav button{flex:1;max-width:110px;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;background:none;border:none;color:#cfe8d8;border-radius:10px}
+nav button.on{background:rgba(232,187,80,.18);color:#ffe08a}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff5260;display:inline-block;margin-left:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div><canvas id="conf" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<div class="tree" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="t"></i>
+<b style="left:42px;top:30px;background:#ff5260;color:#ff5260"></b><b style="left:28px;top:58px;background:#ffd35c;color:#ffd35c;animation-delay:.5s"></b><b style="left:54px;top:52px;background:#6cbcff;color:#6cbcff;animation-delay:.9s"></b><b style="left:44px;top:78px;background:#58e08e;color:#58e08e;animation-delay:.7s"></b></div>
+<h1>Secret Santa de Crăciun</h1><div id="cd" class="cd"></div></header>
+<div id="app"></div>
+</div>
+<nav id="nav"></nav>
+<script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+import {SUPABASE_URL,SUPABASE_KEY,OWNER,DEFAULTS as DEF} from "./config.js";
+
+const I={gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C9 8 7.5 4 10 4c1.5 0 2 2 2 4 0-2 .5-4 2-4 2.5 0 1 4-2 4"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',check:'<path d="M5 12l5 5 9-10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',refresh:'<path d="M4 4v6h6M20 20v-6h-6M20 10A8 8 0 006 6L4 10M4 14a8 8 0 0014 4l2-4"/>',send:'<path d="M3 11l18-8-8 18-2-8z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const ic=(n,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const GIFTS=[["Cană de Crăciun",25,"cana craciun"],["Șosete groase de iarnă",22,"sosete groase iarna"],["Lumânare cu scorțișoară",28,"lumanare scortisoara"],["Set de ceaiuri",30,"set ceai iarna"],["Glob de brad",20,"glob craciun"],["Pătură fleece",45,"patura fleece"],["Cutie cu praline",35,"praline cadou"],["Joc de cărți",30,"joc carti"],["Agendă 2027",30,"agenda 2027"],["Mănuși tricotate",28,"manusi tricotate"],["Săpunuri artizanale",35,"sapun artizanal cadou"],["Set turtă dulce",25,"set turta dulce"],["Breloc LED",15,"breloc led"],["Plantă în ghiveci",20,"planta ghiveci mic"],["Fular călduros",40,"fular iarna"],["Puzzle 500 piese",40,"puzzle 500"],["Termos",45,"termos"],["Pixuri colorate",15,"pixuri colorate set"]];
+const TD=["Am ales cadoul","Am cumpărat cadoul","Am împachetat cadoul","Gata pentru schimb"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let sb,db,uid=null,tab="home",S={cfg:DEF,players:{},draws:{},hints:{}},shown=[],peek=false,rst=false,sent="",msg="",spinning=false,fresh=false,ready=false,err="";
+const myName=()=>S.cfg.names.find(n=>S.players[n]&&S.players[n].uid===uid)||null;
+const isOwner=()=>myName()===OWNER;
+const myTarget=()=>{const m=myName();return m?S.draws[m]||null:null};
+const pick=()=>{shown=shuffle(GIFTS.filter(g=>g[1]<=S.cfg.budget)).slice(0,4)};
+const hd=(i,t,g)=>`<div class="hd${g?" g":""}"><div class="bd">${ic(i)}</div><h2>${t}</h2></div>`;
+const lockCard=(t)=>`<div class="card"><div class="lock">${ic("lock")}<h3>Secțiune blocată</h3><p class="m">${t}</p></div></div>`;
+const upd=(n,d)=>sb.from("players").update(d).eq("name",n);
+
+function nav(){
+  const me=myName(),t=myTarget();
+  const tabs=[["home","Acasă","home"],["gift","Cadou",t?"gift":"lock"],["hints","Indicii",t?"bulb":"lock"],["wish","Dorințe","pen"]];
+  if(isOwner())tabs.push(["cfg","Setări","cog"]);
+  $("#nav").innerHTML=me?tabs.map(x=>`<button data-tab="${x[0]}" class="${tab===x[0]?"on":""}">${ic(x[2])}${x[1]}${x[0]==="gift"&&t&&!peek&&fresh?'<i class="dot"></i>':""}</button>`).join(""):"";
+}
+
+function homeView(){
+  const c=S.cfg,names=c.names,me=myName();let h="";
+  if(!me){
+    h+=`<div class="card">${hd("user","Cine ești?")}<p class="m">Alege-ți numele. Fiecare nume poate fi ocupat o singură dată.</p>${names.includes(OWNER)?`<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN organizator (doar pentru ${esc(OWNER)})">`:""}<div class="names">`;
+    names.forEach((n,i)=>{const t=S.players[n];h+=`<button data-claim="${i}" ${t&&n!==OWNER?"disabled":""}>${esc(n)}${t?" (ocupat)":""}</button>`});
+    return h+`</div><p class="m" style="margin-top:10px;color:#b3202b">${esc(msg)}</p></div>`;
+  }
+  const joined=names.filter(n=>S.players[n]),all=joined.length===names.length,drawn=names.filter(n=>S.draws[n]),mine=myTarget();
+  h+=`<div class="card">${hd("user","Salut, "+esc(me))}<div class="bar"><b style="width:${joined.length/names.length*100}%"></b></div><div class="names">`;
+  names.forEach(n=>{const on=S.players[n],dr=S.draws[n];h+=`<div class="chip${on?" on":""}">${esc(n)}<small>${ic(dr?"gift":on?"check":"clock")}${dr?"a tras":on?"conectat":"lipsește"}</small></div>`});
+  h+=`</div></div><div class="card">${hd("dice","Extragerea",1)}`;
+  if(spinning)h+=`<div class="big"><small>SE AMESTECĂ NUMELE…</small><div class="tg" id="slot">?</div></div>`;
+  else if(mine){
+    h+=`<div class="big"><small>${fresh?"ȚI-A PICAT":"AI TRAS DEJA"}</small><div class="tg">${peek||fresh?esc(mine):"••••••"}</div><small>Păstrează secretul până la Crăciun</small></div><button class="w g" style="margin-top:12px" data-tab="gift">${ic("gift")}Deschide secțiunea Cadou</button>`;
+    if(!fresh)h+=`<button class="s w" style="margin-top:8px" data-act="peek">${ic("eye")}${peek?"Ascunde":"Arată"} numele</button>`;
+  }else h+=`<p class="m">Când s-au conectat toți, fiecare trage un nume la întâmplare. Nimeni nu poate trage numele lui.</p><button class="w g" data-act="draw" ${all?"":"disabled"}>${ic("dice",all?"pu":"")}${all?"Trage un nume":`Așteptăm participanții (${joined.length}/${names.length})`}</button><p class="m" style="margin-top:8px;color:#b3202b">${esc(err)}</p>`;
+  return h+`<p class="m" style="margin-top:10px">Au tras: ${drawn.length}/${names.length}</p></div>`;
+}
+
+function giftView(){
+  const t=myTarget(),me=myName(),c=S.cfg;if(!t)return lockCard("Trage mai întâi un nume pe pagina Acasă.");
+  const mp=S.players[me]||{},w=(S.players[t]||{}).wish,td=mp.todo||[0,0,0,0],dn=td.filter(Boolean).length,sp=+mp.spent||0,ov=sp>c.budget;
+  let h=`<div class="card">${hd("gift","Cui îi iei cadou?")}<div class="big"><small>SURPRIZA TA ESTE PENTRU</small><div class="tg">${peek?esc(t):"••••••"}</div></div><button class="s w" style="margin-top:8px" data-act="peek">${ic("eye")}${peek?"Ascunde":"Arată"} numele</button>`;
+  if(peek)h+=`<h3>Dorințele lui ${esc(t)}</h3><div class="wish">${w?esc(w):"Încă nu a scris nimic. Ghicește tu!"}</div>`;
+  h+=`</div><div class="card">${hd("list","Misiunile mele",1)}<div class="bar"><b style="width:${dn*25}%"></b></div>`;
+  TD.forEach((l,i)=>h+=`<button class="td${td[i]?" d":""}" data-todo="${i}"><span class="ck">${ic("check")}</span><span>${l}</span></button>`);
+  h+=`<p class="m" style="margin-top:8px">Cheltuit: <b>${sp} / ${c.budget} RON</b></p><div class="bar${ov?" o":""}"><b style="width:${Math.min(100,sp/c.budget*100)}%"></b></div>${ov?'<p class="m" style="color:#b3202b">Ai depășit bugetul.</p>':""}<div class="row"><input id="sp" type="number" min="0" value="${sp}" style="flex:1;margin:0"><button class="s" data-act="spent">Salvează</button></div></div>`;
+  h+=`<div class="card">${hd("gift","Idei de cadouri",1)}<button class="s" data-act="gifts">${ic("refresh")}Alte idei (max ${c.budget} RON)</button><div class="gifts">`;
+  shown.forEach(g=>h+=`<div class="gift">${ic("gift","sw")}<b>${esc(g[0])}</b><span>~${g[1]} RON</span><a target="_blank" rel="noopener" href="https://www.emag.ro/search/${encodeURIComponent(g[2])}">Caută online →</a></div>`);
+  return h+`</div></div>`;
+}
+
+function hintsView(){
+  const t=myTarget(),me=myName();if(!t)return lockCard("Trage mai întâi un nume pe pagina Acasă.");
+  const got=Object.values(S.hints).filter(x=>x.to_name===me).sort((a,b)=>b.at-a.at);
+  return `<div class="card">${hd("bulb","Indicii anonime",1)}<p class="m">Trimite-i lui ${peek?esc(t):"persoana ta"} un indiciu fără să te dezvălui.</p><textarea id="hint" maxlength="200" placeholder="Ex: Cadoul tău se poartă iarna..."></textarea><button class="s" data-act="hint">${ic("send")}Trimite indiciul</button> <span class="m">${esc(sent)}</span><h3>Indicii pentru tine</h3>${got.length?got.map(x=>`<div class="hint">${esc(x.text)}</div>`).join(""):'<p class="m">Niciun indiciu încă.</p>'}</div>`;
+}
+
+function wishView(){
+  const mp=S.players[myName()]||{};
+  return `<div class="card">${hd("pen","Lista mea de dorințe")}<p class="m">Doar Secret Santa-ul tău o va vedea. Scrie mărimi, culori, pasiuni sau lucruri de evitat.</p><textarea id="wish" maxlength="400" placeholder="Ex: iubesc ceaiul, port mărimea M...">${esc(mp.wish||"")}</textarea><button class="s" data-act="wish">Salvează dorințele</button> <span class="m">${esc(msg)}</span></div>`;
+}
+
+function cfgView(){
+  const c=S.cfg;
+  let h=`<div class="card">${hd("cog","Setări organizator")}<p class="m">Un nume pe rând (2–12 persoane). Dacă schimbi numele după extragere, nu uita să resetezi.</p><textarea id="cn">${esc(c.names.join("\n"))}</textarea><div class="row"><input id="cb" type="number" min="5" value="${c.budget}" style="flex:1"><input id="cdt" type="date" value="${esc(c.date)}" style="flex:1"></div><button class="s" data-act="cfg">Salvează setările</button> <span class="m">${esc(msg)}</span></div>`;
+  h+=`<div class="card">${hd("user","Participanți")}<p class="m">Eliberează un nume dacă cineva și-a schimbat telefonul.</p>`;
+  c.names.forEach(n=>{if(S.players[n]&&n!==OWNER)h+=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>${esc(n)}</b><button class="s" data-free="${esc(n)}">Eliberează</button></div>`});
+  return h+`<hr style="margin:12px 0;border:0;border-top:1px dashed #d3b66d"><button class="w" data-act="reset">${rst?"Sigur? Apasă din nou":"Resetează tot (extragere, indicii, jucători)"}</button></div>`;
+}
+
+function render(){
+  const a=document.activeElement;if(a&&/TEXTAREA|INPUT/.test(a.tagName)&&$("#app").contains(a))return;
+  if(!ready){$("#app").innerHTML='<div class="card"><p class="m">Se conectează…</p></div>';return}
+  const me=myName();let t=tab;if(!me)t="home";if(t==="cfg"&&!isOwner())t="home";
+  const v={home:homeView,gift:giftView,hints:hintsView,wish:wishView,cfg:cfgView}[t];
+  $("#app").innerHTML=v();nav();
+}
+
+function clock(){const d=new Date(S.cfg.date+"T18:00:00"),n=Math.ceil((d-new Date())/864e5);$("#cd").innerHTML=isNaN(n)?"":ic("clock","pu")+(n>1?`Mai sunt ${n} zile`:n===1?"Mâine e ziua cea mare":n===0?"Azi e schimbul de cadouri":"Crăciun fericit")}
+function snow(){const l=$("#snow");for(let i=0;i<30;i++){const f=document.createElement("div"),s=3+Math.random()*6;f.className="f";f.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;l.appendChild(f)}}
+function confetti(){const cv=$("#conf"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const cs=["#ff5260","#ffd35c","#58e08e","#6cbcff","#fff"],p=[];for(let i=0;i<130;i++)p.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,s:4+Math.random()*5,c:cs[i%5]});let t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.35;x.fillStyle=q.c;x.fillRect(q.x,q.y,q.s,q.s)});if(++t<110)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})()}
+
+const T={
+ players:async()=>{const {data}=await sb.from("players").select("*");S.players={};(data||[]).forEach(p=>S.players[p.name]=p)},
+ draws:async()=>{const {data}=await sb.from("draws").select("*");S.draws={};(data||[]).forEach(d=>S.draws[d.giver]=d.target);if(!myTarget())fresh=false},
+ hints:async()=>{S.hints=(await sb.from("hints").select("*")).data||[]},
+ config:async()=>{const {data}=await sb.from("config").select("*").eq("id",1).maybeSingle();if(data)S.cfg={names:data.names,budget:data.budget,date:data.date};clock();pick()}
+};
+const load=async t=>{try{await T[t]()}catch(e){}ready=true;render()};
+
+async function doDraw(){
+  const me=myName();err="";if(!me||spinning)return;
+  spinning=true;render();
+  const {data:target,error}=await sb.rpc("draw_name");
+  if(error||!target){spinning=false;err=/all joined/.test(error&&error.message||"")?"Nu s-au conectat încă toți.":"Nu s-a putut face extragerea. Încearcă din nou.";render();return}
+  const end=Date.now()+2200;
+  await new Promise(r=>{const iv=setInterval(()=>{const s=$("#slot");if(s)s.textContent=S.cfg.names[Math.floor(Math.random()*S.cfg.names.length)];if(Date.now()>end){clearInterval(iv);r()}},90)});
+  spinning=false;fresh=true;S.draws[me]=target;confetti();render();
+}
+
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-tab],[data-claim],[data-act],[data-todo],[data-free]");if(!el||!sb)return;
+  if(el.dataset.tab){tab=el.dataset.tab;if(tab==="gift"||tab==="hints")fresh=false;msg="";sent="";render();window.scrollTo(0,0);return}
+  if(el.dataset.claim!==undefined){
+    const n=S.cfg.names[+el.dataset.claim];msg="";
+    try{
+      let r;
+      if(n===OWNER){
+        const pin=($("#pin")||{}).value||"";if(pin.length<4){msg="Pune un PIN de minim 4 cifre pentru organizator.";render();return}
+        r=await sb.rpc("claim_owner",{p_pin:pin});if(r.data===false){msg="PIN greșit.";render();return}
+      }else{r=await sb.rpc("claim_name",{p_name:n});if(r.data===false){msg="Numele a fost luat între timp.";render();return}}
+      if(r.error)throw r.error;
+      await load("players");
+    }catch(x){msg="Eroare de conexiune.";render()}
+    return;
+  }
+  const me=myName(),mp=(me&&S.players[me])||{};
+  if(el.dataset.free){await sb.from("players").delete().eq("name",el.dataset.free);await load("players");return}
+  if(el.dataset.todo!==undefined){const td=(mp.todo||[0,0,0,0]).slice(),i=+el.dataset.todo;td[i]=td[i]?0:1;mp.todo=td;render();await upd(me,{todo:td});return}
+  const a=el.dataset.act;
+  if(a==="draw")doDraw();
+  else if(a==="peek"){peek=!peek;render()}
+  else if(a==="gifts"){pick();render()}
+  else if(a==="wish"){await upd(me,{wish:$("#wish").value.slice(0,400)});msg="Salvat";await load("players")}
+  else if(a==="spent"){await upd(me,{spent:Math.max(0,+$("#sp").value||0)});await load("players")}
+  else if(a==="hint"){const tx=$("#hint").value.trim().slice(0,200),t=myTarget();if(!tx||!t)return;await sb.from("hints").insert({to_name:t,text:tx,at:Date.now()});sent="Indiciu trimis";await load("hints")}
+  else if(a==="cfg"&&isOwner()){
+    const ns=$("#cn").value.split("\n").map(s=>s.trim().slice(0,20)).filter(Boolean).filter((s,i,r)=>r.indexOf(s)===i).slice(0,12);
+    if(ns.length<2||!ns.includes(OWNER)){msg="Minim 2 nume, inclusiv "+OWNER;render();return}
+    const r=await sb.from("config").update({names:ns,budget:Math.max(5,+$("#cb").value||50),date:$("#cdt").value||DEF.date}).eq("id",1);
+    msg=r.error?"Eroare la salvare":"Salvat";await load("config");
+  }
+  else if(a==="reset"&&isOwner()){
+    if(!rst){rst=true;render();return}rst=false;fresh=false;peek=false;
+    await sb.from("draws").delete().neq("giver","");await sb.from("hints").delete().gte("id",0);await sb.from("players").delete().neq("name",OWNER);
+    await Promise.all(Object.keys(T).map(load));
+  }
+});
+document.addEventListener("focusout",()=>setTimeout(render,50));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb)Object.keys(T).forEach(load)});
+
+async function init(){
+  snow();clock();setInterval(clock,60000);pick();render();
+  const bad=m=>{$("#app").innerHTML=`<div class="card"><div class="note">${m}</div></div>`};
+  if(SUPABASE_URL.includes("AICI")){bad("Supabase nu e configurat încă. Completează <b>config.js</b> (pașii sunt în README.md).");return}
+  db=sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+  let {data:{session}}=await sb.auth.getSession();
+  if(!session){const r=await sb.auth.signInAnonymously();if(r.error){bad("Autentificarea anonimă nu e activată în Supabase.");return}session=r.data.session}
+  uid=session.user.id;
+  const ch=sb.channel("ss");
+  Object.keys(T).forEach(t=>ch.on("postgres_changes",{event:"*",schema:"public",table:t},()=>load(t)));
+  ch.subscribe();
+  await Promise.all(Object.keys(T).map(load));
+}
+init();
+</script>
+</body>
+</html>
